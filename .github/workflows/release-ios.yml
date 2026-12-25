@@ -54,6 +54,9 @@ jobs:
           channel: stable
       - run: flutter pub get
 
+      - name: Generate iOS app icon
+        run: dart run flutter_launcher_icons -f flutter_launcher_icons_ios.yaml
+
       - name: Import signing certificate & provisioning profile
         env:
           IOS_CERTIFICATE_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_CERT_P12 }}
