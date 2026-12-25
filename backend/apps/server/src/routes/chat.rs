@@ -87,7 +87,7 @@ const MAX_HISTORY_MESSAGES: usize = 16;
 /// sooner. Tune this once real usage data says otherwise; it only needs to
 /// be in the right neighborhood, since going over it just means an upsell,
 /// not an outage.
-const FREE_DAILY_CHAT_TOKEN_BUDGET: i64 = 10_000;
+const FREE_DAILY_CHAT_TOKEN_BUDGET: i64 = 30_000;
 
 /// The client (`ChatApi.sendMessage`) matches on this exact status code to
 /// route to the paywall instead of showing a generic error — see
