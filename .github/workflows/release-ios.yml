@@ -15,12 +15,24 @@ on:
 jobs:
   build-and-upload-ios:
     name: Build & upload to TestFlight
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
     defaults:
       run:
         working-directory: app
     steps:
       - uses: actions/checkout@v7
+
+      - name: Verify Xcode and iOS SDK version
+        run: |
+          xcodebuild -version
+          SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "iOS SDK: $SDK_VERSION"
+          SDK_MAJOR="${SDK_VERSION%%.*}"
+          if [ "$SDK_MAJOR" -lt 26 ]; then
+            echo "::error::App Store Connect requires iOS 26 SDK or later; runner provides $SDK_VERSION."
+            exit 1
+          fi
+
 
       - name: Restore and validate Firebase iOS configuration
         env:
